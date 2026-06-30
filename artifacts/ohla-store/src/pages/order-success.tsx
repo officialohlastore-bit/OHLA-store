@@ -1,13 +1,16 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Link } from "wouter";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function OrderSuccess() {
   const searchParams = new URLSearchParams(window.location.search);
   const orderId = searchParams.get("id");
+  const { T, lang } = useLanguage();
+  const isRTL = lang === "ar";
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col">
+    <div className="min-h-screen bg-black text-white flex flex-col" style={isRTL ? { fontFamily: "'Cairo', sans-serif" } : undefined}>
       <Navbar />
       <main className="flex-1 flex items-center justify-center pt-32 pb-24 px-6">
         <div className="max-w-xl w-full text-center py-20">
@@ -16,18 +19,18 @@ export default function OrderSuccess() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h1 className="font-serif text-5xl mb-6 tracking-wide">Order Confirmed</h1>
-          <p className="text-gray-400 font-light text-lg mb-2">Thank you for your purchase.</p>
+          <h1 className="font-serif text-5xl mb-6 tracking-wide">{T.orderConfirmed}</h1>
+          <p className="text-gray-400 font-light text-lg mb-2">{T.thankYou}</p>
           {orderId && (
-            <p className="text-gray-500 text-sm mb-12">Order ID: #{orderId}</p>
+            <p className="text-gray-500 text-sm mb-12">{T.orderId}: #{orderId}</p>
           )}
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+          <div className={`flex flex-col sm:flex-row gap-4 justify-center ${isRTL ? "sm:flex-row-reverse" : ""}`}>
             <Link href="/products" className="inline-block border border-white bg-white text-black hover:bg-primary hover:border-primary transition-colors px-10 py-4 text-sm uppercase tracking-widest font-medium">
-              Continue Shopping
+              {T.continueShopping}
             </Link>
             <Link href="/" className="inline-block border border-white/20 hover:border-white transition-colors px-10 py-4 text-sm uppercase tracking-widest font-medium">
-              Return Home
+              {T.returnHome}
             </Link>
           </div>
         </div>

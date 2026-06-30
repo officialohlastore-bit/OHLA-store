@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useGetCart, getGetCartQueryKey } from "@workspace/api-client-react";
 import { useCartSession } from "@/hooks/use-cart-session";
 import { useAuth } from "@/hooks/use-auth";
+import { useLanguage } from "@/hooks/use-language";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -11,16 +12,18 @@ export function Navbar() {
   const [location] = useLocation();
   const { sessionId } = useCartSession();
   const { isAuthenticated, isAdmin } = useAuth();
-  
-  const { data: cart } = useGetCart({ sessionId }, { 
-    query: { 
+  const { lang, toggleLang, T } = useLanguage();
+
+  const { data: cart } = useGetCart({ sessionId }, {
+    query: {
       enabled: !!sessionId,
       queryKey: getGetCartQueryKey({ sessionId })
-    } 
+    }
   });
 
   const isHome = location === "/";
   const navBg = isHome ? (isScrolled ? "bg-black/90 backdrop-blur-md border-b border-white/10" : "bg-transparent") : "bg-black border-b border-white/10";
+  const isRTL = lang === "ar";
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -29,18 +32,27 @@ export function Navbar() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`}>
+    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`} style={{ fontFamily: isRTL ? "'Cairo', sans-serif" : undefined }}>
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <div className="flex-1 flex items-center gap-8">
+        <div className={`flex-1 flex items-center gap-8 ${isRTL ? "flex-row-reverse justify-end" : ""}`}>
           <Link href="/" className="font-serif text-3xl tracking-[0.2em] font-medium text-white">OH LA</Link>
-          <div className="hidden md:flex items-center gap-6">
-            <Link href="/products" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">Shop</Link>
-            <Link href="/products?gender=men" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">Men</Link>
-            <Link href="/products?gender=women" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">Women</Link>
+          <div className={`hidden md:flex items-center gap-6 ${isRTL ? "flex-row-reverse" : ""}`}>
+            <Link href="/products" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">{T.shop}</Link>
+            <Link href="/products?gender=men" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">{T.men}</Link>
+            <Link href="/products?gender=women" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">{T.women}</Link>
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className={`flex items-center gap-5 ${isRTL ? "flex-row-reverse" : ""}`}>
+          {/* Language Toggle */}
+          <button
+            onClick={toggleLang}
+            data-testid="button-lang-toggle"
+            className="text-xs font-medium tracking-widest text-gray-400 hover:text-primary transition-colors border border-white/20 hover:border-primary px-2.5 py-1 hidden md:flex items-center gap-1"
+          >
+            {lang === "en" ? "عربي" : "EN"}
+          </button>
+
           <Link href={isAdmin ? "/admin" : isAuthenticated ? "/profile" : "/login"} className="text-white hover:text-primary transition-colors hidden md:block">
             <UserIcon className="w-5 h-5" />
           </Link>
@@ -60,18 +72,24 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 bg-black z-50 flex flex-col p-6">
+        <div className="fixed inset-0 bg-black z-50 flex flex-col p-6" style={{ fontFamily: isRTL ? "'Cairo', sans-serif" : undefined, direction: isRTL ? "rtl" : "ltr" }}>
           <div className="flex justify-between items-center mb-12">
             <span className="font-serif text-3xl tracking-[0.2em] font-medium text-white">OH LA</span>
             <button className="text-white" onClick={() => setIsMobileMenuOpen(false)}>
               <X className="w-6 h-6" />
             </button>
           </div>
-          <div className="flex flex-col gap-8 text-2xl font-serif">
-            <Link href="/products" onClick={() => setIsMobileMenuOpen(false)}>Shop All</Link>
-            <Link href="/products?gender=men" onClick={() => setIsMobileMenuOpen(false)}>Men</Link>
-            <Link href="/products?gender=women" onClick={() => setIsMobileMenuOpen(false)}>Women</Link>
-            <Link href={isAdmin ? "/admin" : isAuthenticated ? "/profile" : "/login"} onClick={() => setIsMobileMenuOpen(false)}>Account</Link>
+          <div className={`flex flex-col gap-8 text-2xl font-serif ${isRTL ? "items-end" : "items-start"}`}>
+            <Link href="/products" onClick={() => setIsMobileMenuOpen(false)}>{T.shopAll}</Link>
+            <Link href="/products?gender=men" onClick={() => setIsMobileMenuOpen(false)}>{T.men}</Link>
+            <Link href="/products?gender=women" onClick={() => setIsMobileMenuOpen(false)}>{T.women}</Link>
+            <Link href={isAdmin ? "/admin" : isAuthenticated ? "/profile" : "/login"} onClick={() => setIsMobileMenuOpen(false)}>{T.account}</Link>
+            <button
+              onClick={() => { toggleLang(); setIsMobileMenuOpen(false); }}
+              className="text-sm text-gray-400 border border-white/20 px-3 py-1 tracking-widest"
+            >
+              {lang === "en" ? "عربي" : "English"}
+            </button>
           </div>
         </div>
       )}

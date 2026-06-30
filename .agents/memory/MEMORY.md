@@ -1,0 +1,1 @@
+- [OH LA Language System](ohla-lang.md) — bilingual AR/EN with RTL; translations.ts + use-language.tsx; avoid duplicate keys (processingOrder vs processingStatus).
