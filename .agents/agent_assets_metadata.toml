@@ -1,0 +1,56 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "UYysAQQrKhIgxD7ulWcTY"
+uri = "file://artifacts/ohla-store/public/hero.png"
+type = "image"
+title = "Tall dramatic dark studio fashion"
+
+[[generated]]
+id = "dVzfeFb61WA3HkMZ2gNlV"
+uri = "file://artifacts/ohla-store/public/mens-collection.png"
+type = "image"
+title = "Mens collection feature luxury streetwear"
+
+[[generated]]
+id = "mCkqtnZyHtWfcdHSWM7e9"
+uri = "file://artifacts/ohla-store/public/womens-collection.png"
+type = "image"
+title = "Womens collection feature luxury streetwear"
+
+[[generated]]
+id = "4Y0SemR1i1B7ZgQW6eved"
+uri = "file://artifacts/ohla-store/public/product-hoodie-1.png"
+type = "image"
+title = "Luxury black hoodie product shot"
+
+[[generated]]
+id = "FTNoy3-HbsbrehaABxyxA"
+uri = "file://artifacts/ohla-store/public/product-tshirt-1.png"
+type = "image"
+title = "Luxury white t-shirt product shot"
+
+[[generated]]
+id = "zDQzb0qnLzanYq7OeQylo"
+uri = "file://artifacts/ohla-store/public/product-shorts-1.png"
+type = "image"
+title = "Luxury black shorts product shot"
+
+[[generated]]
+id = "6MqK0R_rbv7UNwV80j3_P"
+uri = "file://artifacts/ohla-store/public/product-tshirt-2.png"
+type = "image"
+title = "Luxury vintage black t-shirt"
+
+[[generated]]
+id = "1P8nt5knuix8uSwXkFtSS"
+uri = "file://artifacts/ohla-store/public/product-hoodie-2.png"
+type = "image"
+title = "Luxury grey hoodie product shot"
+
+[[generated]]
+id = "YgAdHcrhEoLYvRXwxfBxS"
+uri = "file://artifacts/ohla-store/public/product-shorts-2.png"
+type = "image"
+title = "Luxury cream shorts product shot"
