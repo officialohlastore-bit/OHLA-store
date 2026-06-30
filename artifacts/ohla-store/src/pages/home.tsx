@@ -137,7 +137,7 @@ export default function Home() {
 
       {/* Best Sellers */}
       {bestSellers && bestSellers.length > 0 && (
-        <section className="py-24 px-6 max-w-7xl mx-auto w-full">
+        <section id="best-sellers" className="py-24 px-6 max-w-7xl mx-auto w-full">
           <div className={`flex justify-between items-end mb-12 ${isRTL ? "flex-row-reverse" : ""}`}>
             <h2 className="font-serif text-4xl tracking-wide">{T.bestSellers}</h2>
             <Link href="/products" className="text-sm uppercase tracking-widest hover:text-primary transition-colors hidden md:block border-b border-transparent hover:border-primary pb-1">{T.viewAll}</Link>

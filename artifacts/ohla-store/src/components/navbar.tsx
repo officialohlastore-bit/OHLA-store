@@ -34,8 +34,9 @@ export function Navbar() {
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`} style={{ fontFamily: isRTL ? "'Cairo', sans-serif" : undefined }}>
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <div className={`flex-1 flex items-center gap-8 ${isRTL ? "flex-row-reverse justify-end" : ""}`}>
-          <Link href="/" className="font-serif text-3xl tracking-[0.2em] font-medium text-white">OH LA</Link>
+        {/* Brand — always on the left */}
+        <div className="flex items-center gap-8">
+          <Link href="/" className="font-serif text-3xl tracking-[0.2em] font-medium text-primary">OH LA</Link>
           <div className={`hidden md:flex items-center gap-6 ${isRTL ? "flex-row-reverse" : ""}`}>
             <Link href="/products" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">{T.shop}</Link>
             <Link href="/products?gender=men" className="text-sm uppercase tracking-widest text-gray-300 hover:text-primary transition-colors">{T.men}</Link>
@@ -43,8 +44,8 @@ export function Navbar() {
           </div>
         </div>
 
+        {/* Right side icons */}
         <div className={`flex items-center gap-5 ${isRTL ? "flex-row-reverse" : ""}`}>
-          {/* Language Toggle */}
           <button
             onClick={toggleLang}
             data-testid="button-lang-toggle"
@@ -74,7 +75,8 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 bg-black z-50 flex flex-col p-6" style={{ fontFamily: isRTL ? "'Cairo', sans-serif" : undefined, direction: isRTL ? "rtl" : "ltr" }}>
           <div className="flex justify-between items-center mb-12">
-            <span className="font-serif text-3xl tracking-[0.2em] font-medium text-white">OH LA</span>
+            {/* Brand always left in mobile menu too */}
+            <span className="font-serif text-3xl tracking-[0.2em] font-medium text-primary" style={{ direction: "ltr" }}>OH LA</span>
             <button className="text-white" onClick={() => setIsMobileMenuOpen(false)}>
               <X className="w-6 h-6" />
             </button>
