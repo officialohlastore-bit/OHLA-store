@@ -6,6 +6,8 @@ export const ordersTable = pgTable("orders", {
   id: serial("id").primaryKey(),
   userId: integer("user_id"),
   status: text("status").notNull().default("pending"),
+  paymentStatus: text("payment_status").notNull().default("unpaid"),
+  paymentIntentId: text("payment_intent_id"),
   total: numeric("total", { precision: 10, scale: 3 }).notNull(),
   shippingName: text("shipping_name"),
   shippingEmail: text("shipping_email"),
