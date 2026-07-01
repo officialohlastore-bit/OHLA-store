@@ -1,3 +1,4 @@
+import { setBaseUrl } from "@workspace/api-client-react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -23,6 +24,14 @@ import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
 
+const apiUrl =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "https://cautious-robot-wvv74g54vp4xfv554-3001.app.github.dev"
+    : window.location.origin);
+
+setBaseUrl(`${apiUrl}/api`);
+ 
 function Router() {
   return (
     <Switch>
