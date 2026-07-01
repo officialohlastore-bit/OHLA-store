@@ -5,7 +5,7 @@ import { MessageCircle } from "lucide-react";
 export function Footer() {
   const { T, lang } = useLanguage();
   const isRTL = lang === "ar";
-  const WHATSAPP = "https://wa.me/996871123306";
+  const WHATSAPP = "https://wa.me/96871123306";
 
   return (
     <footer className="bg-black border-t border-white/10 pt-20 pb-10 px-6" style={{ fontFamily: isRTL ? "'Cairo', sans-serif" : undefined }}>
@@ -47,7 +47,7 @@ export function Footer() {
                 style={isRTL ? { flexDirection: "row-reverse" } : undefined}
               >
                 <MessageCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
-                <span dir="ltr">+996 871 123 306</span>
+                <span dir="ltr">+968 711 23 306</span>
               </a>
             </li>
           </ul>

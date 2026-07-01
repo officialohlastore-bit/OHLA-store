@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(res.token);
     localStorage.setItem("token", res.token);
     localStorage.setItem("user", JSON.stringify(res.user));
-    queryClient.invalidateQueries({ queryKey: getGetUserQueryKey("me") });
+    queryClient.invalidateQueries({ queryKey: ["getUser"] });
   };
 
   const register = async (data: RegisterInput) => {
@@ -55,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(res.token);
     localStorage.setItem("token", res.token);
     localStorage.setItem("user", JSON.stringify(res.user));
-    queryClient.invalidateQueries({ queryKey: getGetUserQueryKey("me") });
+    queryClient.invalidateQueries({ queryKey: ["getUser"] });
   };
 
   const logout = async () => {

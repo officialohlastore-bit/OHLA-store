@@ -2,10 +2,12 @@ import { createContext, useContext, useEffect, useState } from "react";
 import type { Lang } from "@/lib/translations";
 import t from "@/lib/translations";
 
+type Translations = typeof t["en"];
+
 interface LanguageContextValue {
   lang: Lang;
   toggleLang: () => void;
-  T: typeof t["en"];
+  T: Translations;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -38,7 +40,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, toggleLang, T }}>
+    <LanguageContext.Provider value={{ lang, toggleLang, T: T as Translations }}>
       {children}
     </LanguageContext.Provider>
   );

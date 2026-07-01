@@ -39,6 +39,7 @@ export const ListProductsResponseItem = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -60,6 +61,7 @@ export const CreateProductBody = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean().optional(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional()
 })
@@ -76,6 +78,7 @@ export const CreateProductResponse = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -101,6 +104,7 @@ export const GetProductResponse = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -125,6 +129,7 @@ export const UpdateProductBody = zod.object({
   "sizes": zod.array(zod.string()).optional(),
   "colors": zod.array(zod.string()).optional(),
   "inStock": zod.boolean().optional(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional()
 })
@@ -141,6 +146,7 @@ export const UpdateProductResponse = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -176,6 +182,7 @@ export const GetSimilarProductsResponseItem = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -222,6 +229,7 @@ export const GetCartResponse = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -263,6 +271,7 @@ export const AddToCartResponse = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -305,6 +314,7 @@ export const UpdateCartItemResponse = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -342,6 +352,7 @@ export const RemoveCartItemResponse = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()
@@ -664,6 +675,7 @@ export const GetTopProductsResponseItem = zod.object({
   "sizes": zod.array(zod.string()),
   "colors": zod.array(zod.string()),
   "inStock": zod.boolean(),
+  "stockQuantity": zod.number().optional(),
   "featured": zod.boolean().optional(),
   "bestSeller": zod.boolean().optional(),
   "createdAt": zod.string().optional()

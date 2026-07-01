@@ -29,7 +29,7 @@ export default function Cart() {
   const handleUpdateQuantity = (itemId: number, quantity: number) => {
     if (quantity < 1) return;
     updateItemMutation.mutate({
-      id: itemId,
+      itemId,
       data: { quantity, sessionId }
     }, {
       onSuccess: () => {
@@ -39,7 +39,7 @@ export default function Cart() {
   };
 
   const handleRemove = (itemId: number) => {
-    removeItemMutation.mutate({ id: itemId }, {
+    removeItemMutation.mutate({ itemId }, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetCartQueryKey({ sessionId }) });
       }

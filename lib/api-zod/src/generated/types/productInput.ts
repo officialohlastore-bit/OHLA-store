@@ -18,6 +18,7 @@ export interface ProductInput {
   sizes: string[];
   colors: string[];
   inStock?: boolean;
+  stockQuantity?: number;
   featured?: boolean;
   bestSeller?: boolean;
 }
